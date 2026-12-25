@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "https://www.aaronjkim.com/static/css/main.b793ee0c.css",
-    "main.js": "https://www.aaronjkim.com/static/js/main.32225d29.js",
+    "main.css": "https://www.aaronjkim.com/static/css/main.2049fb9b.css",
+    "main.js": "https://www.aaronjkim.com/static/js/main.3f31d966.js",
     "static/js/453.0c4475c6.chunk.js": "https://www.aaronjkim.com/static/js/453.0c4475c6.chunk.js",
     "static/media/academicons.svg": "https://www.aaronjkim.com/static/media/academicons.250e5e0d1e73f65a47f9.svg",
     "static/media/academicons.woff": "https://www.aaronjkim.com/static/media/academicons.3bffeab99dd184ea1e19.woff",
@@ -10,7 +10,7 @@
     "static/media/plato.txt": "https://www.aaronjkim.com/static/media/plato.8fd781918a915c1e1707.txt",
     "static/media/car.txt": "https://www.aaronjkim.com/static/media/car.ea5d804fd5a88ef3a85e.txt",
     "static/media/plato_rl.txt": "https://www.aaronjkim.com/static/media/plato_rl.9c69c0e2db4016cf8d4a.txt",
-    "static/media/hcrl-ugrad-research.txt": "https://www.aaronjkim.com/static/media/hcrl-ugrad-research.39c86670cb1185e91794.txt",
+    "static/media/hcrl-ugrad-research.txt": "https://www.aaronjkim.com/static/media/hcrl-ugrad-research.0bd90f890fed5e596467.txt",
     "static/media/low-cost-single-actuator-anthropomorphic-hand.txt": "https://www.aaronjkim.com/static/media/low-cost-single-actuator-anthropomorphic-hand.a8bc2ab89cbe5b6ff466.txt",
     "static/media/hand-designs.txt": "https://www.aaronjkim.com/static/media/hand-designs.06ea047927efa217bef6.txt",
     "static/media/sony.txt": "https://www.aaronjkim.com/static/media/sony.6fe1258dfefcce32d949.txt",
@@ -20,13 +20,13 @@
     "static/media/battle.txt": "https://www.aaronjkim.com/static/media/battle.a4d3a6844e4808d7336d.txt",
     "static/media/samsung.txt": "https://www.aaronjkim.com/static/media/samsung.6cc0fcf0255cc1a689aa.txt",
     "index.html": "https://www.aaronjkim.com/index.html",
-    "static/media/aristo.txt": "https://www.aaronjkim.com/static/media/aristo.afee2c6f998a503af4cf.txt",
-    "main.b793ee0c.css.map": "https://www.aaronjkim.com/static/css/main.b793ee0c.css.map",
-    "main.32225d29.js.map": "https://www.aaronjkim.com/static/js/main.32225d29.js.map",
+    "static/media/aristo.txt": "https://www.aaronjkim.com/static/media/aristo.6f546e225f7af80ec483.txt",
+    "main.2049fb9b.css.map": "https://www.aaronjkim.com/static/css/main.2049fb9b.css.map",
+    "main.3f31d966.js.map": "https://www.aaronjkim.com/static/js/main.3f31d966.js.map",
     "453.0c4475c6.chunk.js.map": "https://www.aaronjkim.com/static/js/453.0c4475c6.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.b793ee0c.css",
-    "static/js/main.32225d29.js"
+    "static/css/main.2049fb9b.css",
+    "static/js/main.3f31d966.js"
   ]
 }
