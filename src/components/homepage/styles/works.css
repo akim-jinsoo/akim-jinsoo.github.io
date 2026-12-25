@@ -68,8 +68,13 @@
 		font-size: 15px;
 	}
 
+	.work-header {
+		flex-wrap: wrap;
+	}
+
 	.work-duration {
 		/* match the mobile title size */
 		font-size: 15px;
+		margin-left: 0;
 	}
 }

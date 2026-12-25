@@ -125,12 +125,6 @@
 	display: block;
 }
 
-@media (max-width: 600px) {
-	.project {
-		height: 300px;
-	}
-}
-
 /* Remove the cloudy overlay on hover so the image clears up */
 .project:hover .project-overlay {
 	background: transparent;

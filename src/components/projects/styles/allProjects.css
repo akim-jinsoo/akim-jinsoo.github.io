@@ -16,6 +16,11 @@
 }
 
 @media (max-width: 600px) {
+	.all-projects-container {
+		margin-left: 0;
+		margin-right: 0;
+	}
+
 	.all-projects-project {
 		width: calc(100% / 2);
 	}

@@ -125,7 +125,7 @@ const NavBar = (props) => {
                             </li>
 
                             <li className="nav-item">
-                                <a href="./resume.pdf" target="_blank" rel="noreferrer">
+                                <a href="/resume.pdf" target="_blank" rel="noreferrer">
                                     Resume
                                 </a>
                             </li>

@@ -191,7 +191,7 @@ const Homepage = () => {
 										<div className="homepage-image-wrapper">
 											<img
 												src="homepage.png"
-												alt="about"
+												alt="Aaron Kim working on a robot"
 												className="homepage-image"
 											/>
 										</div>
@@ -205,6 +205,7 @@ const Homepage = () => {
 						>
 							<a
 								href={INFO.socials.github}
+								aria-label="GitHub"
 								target="_blank"
 								rel="noreferrer"
 							>
@@ -216,6 +217,7 @@ const Homepage = () => {
 							</a>
 							<a
 								href={INFO.socials.linkedin}
+								aria-label="LinkedIn"
 								target="_blank"
 								rel="noreferrer"
 							>
@@ -227,6 +229,7 @@ const Homepage = () => {
 							</a>
 							<a
 								href="https://www.instagram.com/aaronkim.jpeg/"
+								aria-label="Instagram"
 								target="_blank"
 								rel="noreferrer"
 							>
@@ -238,6 +241,7 @@ const Homepage = () => {
 							</a>
 							<a
 								href={`mailto:${INFO.main.email}`}
+								aria-label="Email"
 								target="_blank"
 								rel="noreferrer"
 							>
