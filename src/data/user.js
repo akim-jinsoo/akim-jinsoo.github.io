@@ -15,13 +15,13 @@ const INFO = {
 	homepage: {
 		title: "Hello! I'm Aaron",
 		description:
-			"An incoming PhD student in Mechanical Engineering at UT Austin, starting January 2027, specializing in mechanical design, robotic manipulation, and machine learning.",
+			"A PhD student in Mechanical Engineering at UT Austin, specializing in mechanical design, robotic manipulation, and machine learning.",
 	},
 
 	// About section (editable content for the homepage About card)
 	about: {
 		paragraphs: [
-			"I'm an incoming PhD student in Mechanical Engineering at The University of Texas at Austin, starting in January 2027 and specializing in dynamic systems and control. I finished my M.S. there in May 2026. My research experience comes primarily from working with Dr. Luis Sentis at the Human Centered Robotics Lab, where I focus on robotic hand design and contact-rich manipulation.",
+			"I'm a 3rd year PhD student in Mechanical Engineering at The University of Texas at Austin, in the combined M.S./Ph.D. track, specializing in dynamic systems and control. My research experience comes primarily from working with Dr. Luis Sentis at the Human Centered Robotics Lab, where I focus on robotic hand design and contact-rich manipulation.",
 			"Outside of robotics, I enjoy cooking, cars (working on them and driving them), traveling, photography, and climbing.",
 			"Feel free to reach out via LinkedIn or email; I’m always open to connecting about research or industry collaborations."
 		],
@@ -31,7 +31,7 @@ const INFO = {
 		{
 			degree: "Ph.D. in Mechanical Engineering",
 			institution: "The University of Texas at Austin",
-			period: "Starting January 2027",
+			period: "May 2026 - Present",
 		},
 		{
 			degree: "M.S. in Mechanical Engineering",

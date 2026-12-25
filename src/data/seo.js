@@ -2,7 +2,7 @@ const SEO = [
 	{
 		page: "home",
 		description:
-			"Incoming PhD student in Mechanical Engineering at UT Austin, researching robotic hand design and manipulation.",
+			"PhD student in Mechanical Engineering at UT Austin, researching robotic hand design and manipulation.",
 		keywords: ["Aaron Kim", "Aaron Jinsoo Kim", "UT Austin robotics"],
 	},
 
