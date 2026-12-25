@@ -21,7 +21,7 @@ const INFO = {
 	// About section (editable content for the homepage About card)
 	about: {
 		paragraphs: [
-			"I'm a 3rd year PhD student in Mechanical Engineering at The University of Texas at Austin, in the combined M.S./Ph.D. track, specializing in dynamic systems and control. My research experience comes primarily from working with Dr. Luis Sentis at the Human Centered Robotics Lab, where I focus on robotic hand design and contact-rich manipulation.",
+			"I'm a 3rd year PhD student in Mechanical Engineering at The University of Texas at Austin, specializing in dynamic systems and control. My research experience comes primarily from working with Dr. Luis Sentis at the Human Centered Robotics Lab, where I focus on robotic hand design and contact-rich manipulation.",
 			"Outside of robotics, I enjoy cooking, cars (working on them and driving them), traveling, photography, and climbing.",
 			"Feel free to reach out via LinkedIn or email; I’m always open to connecting about research or industry collaborations."
 		],
