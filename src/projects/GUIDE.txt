@@ -8,6 +8,7 @@ Features
 - Tables: `/table` ... `/endtable` (first row is header, use `|` to separate cells)
 - Images: `/image <URL> [options]` (options comma-separated)
 - Videos: `/video <URL> [caption text]`
+- Link buttons: `/link <URL> Label` (put several on consecutive lines to share a row)
 - Captions: `/caption Text[, italic]` — placed beneath the immediately preceding image if present
 - Comments: `%your note` (ignored by renderer)
 

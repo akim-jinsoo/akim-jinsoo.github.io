@@ -12,6 +12,7 @@ import React from "react";
 // /image URL [opt1,opt2]    -> image box, opts: aspect=16:9, height=300, crop=center, fit=contain
 // /video URL [caption]      -> video element with optional caption text
 // /pdf URL [opt1,opt2]      -> embedded pdf, opts: page=1, height=900
+// /link URL Label           -> link button (consecutive lines share a row)
 // /caption Text[, italic]   -> caption rendered beneath previous image (or standalone)
 // /table                    -> begin table block (first row is header)
 // /endtable                 -> end table block
@@ -205,6 +206,16 @@ const parseToNodes = (content = "") => {
       }
     }
 
+    if (line.startsWith("/link ")) {
+      flushList();
+      flushTable();
+      const m = line.match(/^\/link\s+(\S+)\s+(.+)$/);
+      if (m) {
+        nodes.push({ type: "link", url: m[1], text: m[2] });
+        continue;
+      }
+    }
+
     if (line.startsWith("/video ")) {
       flushList();
       flushTable();
@@ -372,6 +383,7 @@ const MarkupRenderer = ({ content }) => {
         const crop = (node.crop || "center").toLowerCase();
         const fit = (node.fit || "cover").toLowerCase();
         const useContain = fit === "contain";
+        const alt = nodes[i + 1]?.type === "caption" ? nodes[i + 1].text : "";
 
         if (useContain) {
           const containStyle = {
@@ -389,7 +401,7 @@ const MarkupRenderer = ({ content }) => {
             containStyle.margin = "0 auto";
           }
 
-          out.push(<img key={key} className="markup-image" src={src} alt="" style={containStyle} />);
+          out.push(<img key={key} className="markup-image" src={src} alt={alt} style={containStyle} />);
 
           // If the next node is a caption, render it directly under the image and skip it
           if (i + 1 < nodes.length && nodes[i + 1].type === "caption") {
@@ -472,7 +484,7 @@ const MarkupRenderer = ({ content }) => {
           backgroundRepeat: "no-repeat",
         };
 
-        out.push(<div key={key} className="markup-image" style={bgStyle} role="img" aria-label={""} />);
+        out.push(<div key={key} className="markup-image" style={bgStyle} role="img" aria-label={alt} />);
 
         // If the next node is a caption, render it directly under the image and skip it
         if (i + 1 < nodes.length && nodes[i + 1].type === "caption") {
@@ -487,6 +499,13 @@ const MarkupRenderer = ({ content }) => {
 
         break;
       }
+      case "link":
+        out.push(
+          <a key={key} className="back-button markup-link" href={node.url} target="_blank" rel="noreferrer">
+            {node.text}
+          </a>
+        );
+        break;
       case "video":
         out.push(
           <div key={key} className="markup-video">
@@ -515,7 +534,7 @@ const MarkupRenderer = ({ content }) => {
       case "table": {
         out.push(
           <div key={key} className="markup-table-wrap">
-            <table className="markup-table">
+            <table className="markup-table" style={{ minWidth: node.header.length * 110 }}>
               <thead>
                 <tr>
                   {node.header.map((cell, idx) => (
