@@ -1,6 +1,73 @@
-/section Page status
-While the project page is being develop, please take a look at the draft manuscript that was submitted to AIM2026.
+/link https://arxiv.org/abs/2605.30508 Paper (arXiv)
+/link https://aristohand.github.io/ Project site and video
 
-/section Manuscript
-/pdf /AIM26_0416_MS.pdf page=1, height=920
-/caption Draft manuscript preview, italic
+/image /aristo/overview.jpg fit=contain, height=560
+/caption "The ARISTO Hand on a robot arm, its fingertip lying flat on a surface, its rigid fingernail, and a thin-object grasp. Figure 1 from the paper."
+
+/section The Problem
+Thin objects are hard for robotic hands. Picking up a card or pulling out an SD card takes a fingertip that can lie flat on a surface, reach a small edge, and feel a light contact.
+Many hands can only curl their fingertips inward, so they meet a thin object with an edge instead of a flat pad. Most also rely on a single kind of sensing.
+
+/section The Mechanism
+ARISTO is a three-finger, tendon-driven hand. Its key idea is active distal hyperextension: a motor bends the fingertip joint backward past straight, so the pad stays flat against a thin object.
+
+/image /aristo/routing.png fit=contain
+/caption "CAD model and tendon routing. The flexor and extensor tendons wrap fully around every pulley. Figure 2 from the paper."
+
+/bullet
+Constant moment arm: the fully wrapped, antagonistic tendons keep the same leverage in every pose, so motor effort maps linearly to joint torque.
+Low gearing: 8:1 quasi-direct-drive actuators keep the joints easy to backdrive and let motor current estimate joint torque.
+Preloaded steel tendons: a screw tensioner removes backlash without adding stretch.
+/endbullet
+
+/section Fingertip Sensing
+Each fingertip carries two separate sensors. A rigid fingernail sits on a six-axis force-torque sensor and feels edges. A soft pad holds a 2 x 4 capacitive tactile array and watches for slip.
+
+/image /aristo/fingertip.png fit=contain, height=360
+/caption "The fingertip: a nail-mounted force-torque sensor above a soft tactile pad. Figure 3 from the paper."
+
+/section What I Did
+I led the development of ARISTO and am first author of the paper.
+/bullet
+Mechanism: designed the constant-moment-arm antagonistic tendon routing with 8:1 quasi-direct-drive actuation.
+Sensing: integrated the six-axis fingernail force-torque sensors and the capacitive tactile arrays.
+Firmware and control: developed the embedded firmware, CAN-bus motor control, and contact-triggered impedance control.
+Demonstration: showed multi-stage SD card extraction and insertion.
+/endbullet
+
+/section Results
+/subsection Grip on Thin Objects
+On objects 1 to 20 mm thick, hyperextension gave 2.76 times the mean pull-out force of standard flexion. Both methods perform the same on thick objects, where the fingertips are already close to parallel.
+
+/image /aristo/pullout.png fit=contain, height=460
+/caption "Maximum pull-out force against object thickness, with and without hyperextension. Error bars are one standard deviation. Figure 5 from the paper."
+
+/subsection Force Sensing in Straight-Finger Poses
+When a finger is nearly straight, motor effort underestimates a push on the fingertip. Aiming for 3.1 N at 15 degrees with motor effort alone, the finger actually pressed with 12.3 N. The fingernail sensor stayed within 0.2 N of the target at every angle tested.
+
+/image /aristo/force-angle.png fit=contain, height=520
+/caption "Force on a flat plate at four finger angles, using the fingernail sensor (top) and motor effort (bottom). Figure 7 from the paper."
+
+/subsection Measured Performance
+/table
+Measurement | Result
+Mean pull-out force, 1 to 20 mm objects | 2.76x standard flexion
+Pull-out force kept at credit-card thickness (about 0.75 mm) | At least 98% with hyperextension; 34 to 40% with standard flexion
+Peak pull-out force, motor gains not limited | 10.13 N
+Force against motor effort, PIP joint | Linear, R² = 0.982 ± 0.007
+Continuous fingertip force | 4.88 N
+Grasp strength, 80 mm cylinder | 17.81 N
+Grasp cycle time | 0.448 s
+/endtable
+
+The low gearing is a trade-off. ARISTO grips with less force than high-reduction commercial hands, in exchange for speed and clearer torque feedback.
+
+/section SD Card Task
+The SD card task uses every part of the fingertip. The nail reaches into the slot and presses the card to eject it, then pinches it out. To put the card back, the finger hyperextends so the soft pad holds the card flat, and the nail pushes it in until it locks.
+
+/image /aristo/sd-card.jpg fit=contain
+/caption "SD card extraction (a) and insertion (b). Figure 8 from the paper."
+
+/section Paper
+Aaron Kim, Dong Ho Kang, Mark Helwig, Mingyo Seo, Kazuto Yokoyama, Tetsuya Narita, and Luis Sentis. "ARISTO Hand: Sensing-Driven Distal Hyperextension for Fine-Grained Manipulation." IEEE/ASME International Conference on Advanced Intelligent Mechatronics (AIM), 2026.
+All numbers and figures on this page come from the paper, which is shared under CC BY 4.0. The work was supported in part by Sony Group Corporation.

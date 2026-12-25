@@ -34,9 +34,7 @@ const ProjectDetail = () => {
     }, []);
 
     const project = INFO.projects.find((p) => p.slug === slug && !p.hidden);
-    const isAristo = project?.slug === "aristo";
-    const isPlatoHand = project?.slug === "plato";
-    const hasSectionNav = Boolean(project) && !isPlatoHand && !isAristo;
+    const hasSectionNav = Boolean(project);
     const currentSEO = SEO.find((item) => item.page === "projects") || {};
 
     const [progress, setProgress] = useState(0);
@@ -118,24 +116,6 @@ const ProjectDetail = () => {
             mounted = false;
         };
     }, [project]);
-
-    useEffect(() => {
-        if (isPlatoHand) {
-            const newTab = window.open("https://platohand.github.io/", "_blank", "noopener,noreferrer");
-            if (newTab) {
-                newTab.opener = null;
-            }
-        }
-    }, [isPlatoHand]);
-
-    useEffect(() => {
-        if (isAristo) {
-            const newTab = window.open("https://aristohand.github.io/", "_blank", "noopener,noreferrer");
-            if (newTab) {
-                newTab.opener = null;
-            }
-        }
-    }, [isAristo]);
 
     useEffect(() => {
         if (!hasSectionNav || !detailBodyRef.current) {
@@ -256,70 +236,6 @@ const ProjectDetail = () => {
                     </div>
                 </div>
             </div>
-        );
-    }
-
-    if (isPlatoHand) {
-        return (
-            <React.Fragment>
-                <Helmet>
-                    <title>{`PLATO Hand | ${INFO.main.title}`}</title>
-                    <meta name="robots" content="noindex" />
-                    <meta name="description" content="Redirecting to the PLATO Hand project site." />
-                </Helmet>
-                <div className="page-content">
-                    <NavBar active="experience" />
-                    <div className="content-wrapper">
-                        <div className="projects-container">
-                            <div className={`title projects-title ${mounted ? 'animate-fade-up' : ''}`}>Redirecting…</div>
-                            <div className={`subtitle projects-subtitle ${mounted ? 'animate-fade-up' : ''}`} style={{ animationDelay: mounted ? '120ms' : '0ms' }}>
-                                Opening the PLATO Hand project site.
-                            </div>
-                            <p>
-                                If you are not redirected, visit <a href="https://platohand.github.io/">https://platohand.github.io/</a>.
-                            </p>
-                            <p>
-                                <Link to="/experience" className="back-button">Back to Experience</Link>
-                            </p>
-                        </div>
-                        <div className="page-footer">
-                            <Footer />
-                        </div>
-                    </div>
-                </div>
-            </React.Fragment>
-        );
-    }
-
-    if (isAristo) {
-        return (
-            <React.Fragment>
-                <Helmet>
-                    <title>{`ARISTO Hand | ${INFO.main.title}`}</title>
-                    <meta name="robots" content="noindex" />
-                    <meta name="description" content="Redirecting to the ARISTO Hand project site." />
-                </Helmet>
-                <div className="page-content">
-                    <NavBar active="experience" />
-                    <div className="content-wrapper">
-                        <div className="projects-container">
-                            <div className={`title projects-title ${mounted ? 'animate-fade-up' : ''}`}>Redirecting…</div>
-                            <div className={`subtitle projects-subtitle ${mounted ? 'animate-fade-up' : ''}`} style={{ animationDelay: mounted ? '120ms' : '0ms' }}>
-                                Opening the ARISTO Hand project site.
-                            </div>
-                            <p>
-                                If you are not redirected, visit <a href="https://aristohand.github.io/">https://aristohand.github.io/</a>.
-                            </p>
-                            <p>
-                                <Link to="/experience" className="back-button">Back to Experience</Link>
-                            </p>
-                        </div>
-                        <div className="page-footer">
-                            <Footer />
-                        </div>
-                    </div>
-                </div>
-            </React.Fragment>
         );
     }
 
