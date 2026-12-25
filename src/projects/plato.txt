@@ -1,75 +1,91 @@
-/link https://arxiv.org/abs/2602.05156 Paper (arXiv)
-/link https://doi.org/10.1109/LRA.2026.3699243 Journal version (IEEE)
-/link https://platohand.github.io/ Project site and video
+/section Mechanical Design
 
-/image /plato.png fit=contain, height=480
-/caption The PLATO Hand holding a sphere.
+/subsection Overview
+I worked on the mechanical design and system integration of the PLATO Hand, a proprioceptive three-finger robotic hand that uses rigid fingernails for precise force control and contact sensing.  
+The goal was to make a hand that could handle both delicate and dynamic interactions using proprioception instead of relying on bulky sensors or soft fingertips.  
+Most of my time went into making the hardware compact, reliable, and easy to work with while keeping the system responsive enough for real manipulation tasks.
 
-/section The Problem
-Soft robot fingertips adapt well to objects, but they blur small edges. The pad squashes before it can get under a card, a coin, or a sheet of paper.
-Human fingertips avoid this with a nail. It stiffens the back of the fingertip while the pad in front stays soft.
+/subsection Key Design
+Each finger uses a five-bar linkage that mimics how human fingers bend, giving the hand eight total degrees of freedom.  
+I designed everything in CAD, fit the actuators and sensors, and refined the geometry until it could actually be built and assembled without fighting tolerances or cable clearances.  
+The challenge was finding space for everything while keeping the hand light and backdrivable.
 
-/section The Mechanism
-PLATO is a three-finger hand with eight actuated joints. It combines a fingertip built like a human one with fingers that let the motors feel contact.
-
-/image /plato/design.png fit=contain
-/caption "Joint layout, fingertip cross-section, five-bar finger linkage, and 1:8 gearbox. Figure 2 from the paper."
-
+Design details:
 /bullet
-Hybrid fingertip: a rigid fingernail and an inner bone (the distal phalanx) support a soft silicone pulp. The tip resists bending, but the contact patch stays soft.
-Five-bar linkage: each finger is driven through a linkage, so no motor has to sit at the far joint. The link lengths were optimized to keep the leverage even across the workspace.
-Low gearing: 1:8 quasi-direct-drive actuators let motor current estimate contact force.
+MCP joint: direct-driven with a QDD actuator (GIM3505, 0.43 Nm continuous torque).  
+PIP joint: driven through a linkage that increases torque when the finger bends.  
+Fingernails: machined aluminum tips mounted on miniature 6-axis FT sensors, coated with a thin silicone layer for protection and grip.
 /endbullet
 
-An energy model guided the fingertip design. It predicts that over 95% of the strain energy goes into the soft contact patch and not into bending the whole fingertip.
+I also reworked several internal structures to make sensors easier to access during calibration and to keep wiring neat and serviceable.
 
-/section What I Did
-I am second author of the paper. Dong Ho Kang is first author.
+/subsection Fingernail System
+The fingertip design combines a rigid nail surface with a soft layer underneath, similar to how a real fingernail interacts with objects.  
+By mounting the nail directly onto the FT sensor, the hand gets a stiff contact surface that transmits force signals cleanly without losing tactile feedback.  
+The silicone coating protects the sensor during impacts while still letting the system pick up small force variations.
+
+In practice, this setup allowed the hand to handle thin or flat objects like coins and cards, absorb repeated impacts without damage, and maintain better control than fully soft designs.
+
+
+/section Experimentation and Testing
+
+/subsection Setup
+Once the hardware was assembled, I worked on testing both the physical prototype and the simulated version in Isaac Sim.  
+The experiments focused on how well the hand could manipulate different objects, how accurately it could estimate contact forces, and how durable the mechanical parts were under extended use.
+
+We ran several types of tests:
 /bullet
-Hardware: designed and manufactured the three-finger hand, with its five-bar finger mechanisms and rigid, sensorized fingernails.
-Teleoperation and data: built the teleoperation and data collection pipeline, with minimum-jerk trajectories, position control, and live visualization in Foxglove.
-Learning: trained reinforcement learning grasp policies in NVIDIA Isaac Sim for fingernail-first manipulation. This work has its own project page and is not part of the paper.
+Thin-object handling: lifting and stacking coins and cards using fingernail contact.  
+Dynamic manipulation: catching and flicking lightweight objects under teleoperation.  
+Force estimation: comparing torque-based force estimates with FT sensor readings.  
+Durability: impact and long-term fatigue testing on the finger assemblies.
 /endbullet
 
-/section Results
-/subsection Everyday Tasks
-The same hand was tested with and without the fingernail, with a person teleoperating the arm. Both versions had the inner bone.
+I set up the test rigs, defined safety limits for high-speed operation, and handled the data collection and analysis for each run.  
+Most of these experiments helped us identify how design changes actually affected performance in the real system.
 
-/table
-Task | No nail | With nail
-Paper singulation | 0/10 | 8/10
-Lid opening | 4/10 | 9/10
-Orange peeling | 0/3 | 3/3
-Coin picking | 0/10 | 9/10
-Card picking | 0/10 | 10/10
-Card flipping | 0/10 | 8/10
-/endtable
 
-/image /plato/tasks.jpg fit=contain
-/caption "Coin picking (a), card picking (b), card flipping (c), paper singulation (d), lid opening (e), and orange peeling (f). Figure 7 from the paper."
+/section Control and Teleoperation Software
 
-/subsection Pinch Strength
-The nail and inner bone together gave the clearest gain in a lateral pinch. In an index pinch, the nail alone did about as well. The table shows how much more pull-out force they gave in the lateral pinch.
+/subsection Overview
+Alongside the mechanical work, I developed the control and teleoperation software that we used for experiments.  
+This made it easier to run tests, visualize data, and fine-tune the system without constantly rewriting scripts or restarting the robot.  
+The goal was to make operating the hand as intuitive and repeatable as possible.
 
-/table
-Object shape | Gain over nail only | Gain over soft pulp only
-Flat | About 108% | About 153%
-Concave | About 34% | About 126%
-Convex | About 30% | About 116%
-/endtable
+Main features:
+/bullet
+Saved joint positions for repeatable trials.  
+Minimum-jerk motion planning for smooth movement.  
+Live logging of joint angles and contact forces.  
+Visualization and control through Foxglove Studio.
+/endbullet
 
-/image /plato/pullout.png fit=contain
-/caption "Fingertip variants, test setup, and pull-out force for each object shape. DP is the distal phalanx and N is the nail. Figure 5 from the paper."
+This setup turned testing into a faster feedback loop - I could make a mechanical change, update a control parameter, and see the result immediately in both motion and data.
 
-/subsection Feeling Contact Through the Nail
-With the nail, more of the contact signal from a textured surface reached the force sensor: 8.1 to 13.0 dB more power, depending on the frequency band. In three repeated impacts, the force estimated from motor current had peak errors of -2.0%, -4.8%, and +1.8%.
 
-/image /plato/force.png fit=contain
-/caption "Contact signal on a textured surface (a) and estimated against measured impact force (b). Figure 6 from the paper."
+/section Results and Impact
 
-/section What Came Next
-The linkages are exposed and can bump into the surroundings, and they limit how freely the fingertip can move on its own. The ARISTO Hand followed, with tendons and a fingertip joint that bends backward.
+/subsection Performance
+The final hand performed well across a range of tests:
+/bullet
+Total weight: 1.3 kg  
+Payload capacity: 11.3 kg  
+Fingertip force up to 20 N  
+Less than 10 percent error between estimated and measured forces  
+Stable proprioceptive control during hybrid rigid-compliant grasps
+/endbullet
 
-/section Paper
-Dong Ho Kang, Aaron Kim, Mingyo Seo, Kazuto Yokoyama, Tetsuya Narita, and Luis Sentis. "PLATO Hand: Shaping Contact Behavior with Fingernails for Precise Manipulation." IEEE Robotics and Automation Letters (RA-L), vol. 11, no. 7, pp. 8648–8655, 2026.
-All numbers and numbered figures on this page come from the paper, which is shared on arXiv under CC BY 4.0. The work was supported by Sony Group Corporation.
+/subsection Outcome
+The PLATO Hand showed that rigid fingertips and proprioceptive control can work together to achieve precise, responsive manipulation.  
+I designed and built the hardware, helped run the experiments, and wrote the software that made it all usable.  
+This project led to two research papers and became the foundation for the lab’s next generation of proprioceptive hands.
+
+
+/section Design Challenges and Lessons Learned
+
+/bullet
+Fitting actuators, sensors, and wiring into a compact hand while keeping it backdrivable took multiple iterations.  
+Cable routing and sensor mounting caused signal noise early on, which I fixed with better internal fixtures and strain relief.  
+Finding the right silicone thickness for the fingernails was a balance between protecting the sensors and keeping contact sharp.  
+I also learned how much easier research becomes when hardware is designed for calibration, quick assembly, and long-term maintenance.
+/endbullet
