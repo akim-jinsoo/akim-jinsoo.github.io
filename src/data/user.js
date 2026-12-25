@@ -31,7 +31,7 @@ const INFO = {
 		{
 			degree: "Ph.D. in Mechanical Engineering",
 			institution: "The University of Texas at Austin",
-			period: "May 2026 - Present",
+			period: "Starting January 2027",
 		},
 		{
 			degree: "M.S. in Mechanical Engineering",
