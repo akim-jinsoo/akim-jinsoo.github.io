@@ -1,7 +1,7 @@
-/section Undergraduate Research: Human-Centered Robotics Lab (HCRL)
+/section Undergraduate Research: Human Centered Robotics Lab (HCRL)
 
 /subsection Overview
-At the Human-Centered Robotics Lab (HCRL) at UT Austin, I contributed to the development of humanoid and mobile robot platforms through mechanical design, structural validation, and software integration.
+At the Human Centered Robotics Lab (HCRL) at UT Austin, I contributed to the development of humanoid and mobile robot platforms through mechanical design, structural validation, and software integration.
 My work focused on two primary systems: Draco 3, a humanoid robot, and BumpyBot, an omnidirectional transport robot.
 
 /section Draco 3 (Humanoid Research Platform)

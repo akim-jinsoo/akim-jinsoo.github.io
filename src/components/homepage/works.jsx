@@ -22,16 +22,16 @@ const Works = () => {
 							<div className="work-content">
 								<div className="work-header">
 									<div className="work-title">Dyna Robotics</div>
-									<div className="work-duration">Coming Soon</div>
+									<div className="work-duration">June 2026 - December 2026</div>
 								</div>
-								<div className="work-subtitle">Member of Technical Staff, Hardware Intern</div>
+								<div className="work-subtitle">Member of Technical Staff, Robotics Intern</div>
 							</div>
 						</div>
 
 						<div className="work">
 							<img
 								src="./hcrl.png"
-								alt="hcrl"
+								alt="Human Centered Robotics Lab"
 								className="work-image"
 							/>
 							<div className="work-content">
@@ -46,7 +46,7 @@ const Works = () => {
 						<div className="work">
 							<img
 								src="./sony.png"
-								alt="sony"
+								alt="Sony"
 								className="work-image"
 							/>
 							<div className="work-content">
@@ -61,7 +61,7 @@ const Works = () => {
 						<div className="work">
 							<img
 								src="./hcrl.png"
-								alt="hcrl"
+								alt="Human Centered Robotics Lab"
 								className="work-image"
 							/>
 							<div className="work-content">
@@ -76,7 +76,7 @@ const Works = () => {
 						<div className="work">
 							<img
 								src="./hero.png"
-								alt="hero"
+								alt="Human-Enabled Robotics Technology Lab"
 								className="work-image"
 							/>
 							<div className="work-content">
@@ -91,7 +91,7 @@ const Works = () => {
 						<div className="work">
 							<img
 								src="./samsung.png"
-								alt="hero"
+								alt="Samsung"
 								className="work-image"
 							/>
 							<div className="work-content">
@@ -106,7 +106,7 @@ const Works = () => {
 						<div className="work">
 							<img
 								src="./ut-logo.png"
-								alt="fire"
+								alt="The University of Texas at Austin"
 								className="work-image"
 							/>
 							<div className="work-content">

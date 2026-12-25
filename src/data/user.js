@@ -15,13 +15,13 @@ const INFO = {
 	homepage: {
 		title: "Hello! I'm Aaron",
 		description:
-			"A PhD student in Mechanical Engineering at UT Austin, specializing in mechanical design, robotic manipulation, and machine learning.",
+			"An incoming PhD student in Mechanical Engineering at UT Austin, starting January 2027, specializing in mechanical design, robotic manipulation, and machine learning.",
 	},
 
 	// About section (editable content for the homepage About card)
 	about: {
 		paragraphs: [
-			"I'm a 3rd year graduate student, pursuing my PhD in Mechanical Engineering at The University of Texas at Austin, specializing in dynamic systems and control. My research experience comes primarily from working with Dr. Luis Sentis at the Human-Centered Robotics Lab, where I focus on robotic hand design and contact-rich manipulation.",
+			"I'm an incoming PhD student in Mechanical Engineering at The University of Texas at Austin, starting in January 2027 and specializing in dynamic systems and control. I finished my M.S. there in May 2026. My research experience comes primarily from working with Dr. Luis Sentis at the Human Centered Robotics Lab, where I focus on robotic hand design and contact-rich manipulation.",
 			"Outside of robotics, I enjoy cooking, cars (working on them and driving them), traveling, photography, and climbing.",
 			"Feel free to reach out via LinkedIn or email; I’m always open to connecting about research or industry collaborations."
 		],
@@ -31,7 +31,7 @@ const INFO = {
 		{
 			degree: "Ph.D. in Mechanical Engineering",
 			institution: "The University of Texas at Austin",
-			period: "May 2026 - Present",
+			period: "Starting January 2027",
 		},
 		{
 			degree: "M.S. in Mechanical Engineering",
@@ -58,7 +58,7 @@ const INFO = {
 			title: "ARISTO Hand",
 			slug: "aristo",
 			description:
-				"3 Fingered Robotics Hand inspired by human-like sensing.",
+				"A three-finger, tendon-driven robotic hand that bends its fingertips backward to hold thin objects.",
 			logo: "./aristo.png",
 			longMarkupKey: "aristo",
 			category: "research",
@@ -68,7 +68,7 @@ const INFO = {
 			title: "PLATO Hand",
 			slug: "plato",
 			description:
-				"3 Fingered Robotics Hand inspired by human musculoskeletal autonomy.",
+				"A three-finger, linkage-driven robotic hand with rigid fingernails for precise manipulation.",
 			logo: "./plato.png",
 			longMarkupPath: "/projects/plato.txt",
 			longMarkupKey: "plato",
@@ -79,7 +79,7 @@ const INFO = {
 			title: "Isaac Lab: Reinforcement Learning for Robotic Manipulation",
 			slug: "reinforcement-learning",
 			description:
-				"Utilizing Isaac Lab for simulating and training PLATO/ARISTO Hand for manipulation tasks.",
+				"Utilizing Isaac Lab for simulating and training the PLATO Hand for manipulation tasks.",
 			logo: "./rl.gif",
 			longMarkupKey: "rl",
 			category: "research",
@@ -214,7 +214,7 @@ const INFO = {
 				{ name: "Tetsuya Narita" },
 				{ name: "Luis Sentis" },
 			],
-			venue: "IEEE/ASME International Conference on Advanced Intelligent Mechatronics",
+			venue: "IEEE/ASME International Conference on Advanced Intelligent Mechatronics (AIM)",
 			year: 2026,
 			links: [
 				{ href: "https://arxiv.org/pdf/2605.30508", label: "arXiv" },
@@ -232,7 +232,7 @@ const INFO = {
 				{ name: "Tetsuya Narita" },
 				{ name: "Luis Sentis" },
 			],
-			venue: "IEEE Robotics and Automation Letters",
+			venue: "IEEE Robotics and Automation Letters (RA-L), vol. 11, no. 7, pp. 8648–8655",
 			year: 2026,
 			links: [
 				{ href: "https://arxiv.org/pdf/2602.05156", label: "arXiv" },
